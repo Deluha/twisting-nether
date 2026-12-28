@@ -3,7 +3,7 @@
 *Hallucinesia* (working title) is a map of the world that AI thinks is real. How it works, and why, is in [docs/DESIGN.md](docs/DESIGN.md).
 
 - **Status:** planning finished on 2026-12-23. Nothing is built yet.
-- **Next step:** 1.1, which first needs a cloud environment with full internet access from the owner
+- **Next step:** 1.1, which first needs the owner to open up internet access in the shared cloud environment `open-source-dev`
 
 | Phase | What comes out | Finished when |
 |---|---|---|
@@ -42,7 +42,7 @@ Phases 2 and 3 only work if Phase 1 makes these choices from the start.
 
 Put eight very different things on one small island, and find out whether people want to explore it.
 
-- [ ] **1.1 Eight things with proof.** Set up the project, the record format and the automatic checks. Open and read every source for the first eight things in the design document, save an archived copy, and write each record in our own words. Open every other link in these documents as well, and correct or delete what the page doesn't say. **Owner:** before this step, make a cloud environment called `twisting-nether-dev` with full internet access. The planning session couldn't open most of the sources.
+- [ ] **1.1 Eight things with proof.** Set up the project, the record format and the automatic checks. Open and read every source for the first eight things in the design document, save an archived copy, and write each record in our own words. Open every other link in these documents as well, and correct or delete what the page doesn't say. **Owner:** before this step, give the shared cloud environment `open-source-dev` access to the sites the sources are on. It is limited to package registries and a few other sites, and a change applies to every project that uses it. The planning session couldn't open most of the sources.
   *Done when* all eight records pass the checks and every link in these documents has been opened. A record must fail if it lacks proof that an AI came up with the thing, lacks proof that it isn't real, states a fact without a source, or quotes words that aren't in its source. Things that didn't hold up have been replaced.
 - [ ] **1.2 The counting tool.** A command that asks, sorts and adds up as described under "Reference: the trial count" in the design document, and that can be run again for new things. This step also makes the decoys, picks the real but little-known things and seals the lists. Pretend AIs stand in for real ones, so it costs nothing. **Owner:** before this step, choose a passphrase for the sealed lists.
   *Done when* the tool gives the right result for pretend AIs that believe everything, nothing or only some things, the sealed lists are saved with the Internet Archive, and a search through the repository and the logs finds no decoy in plain text.
@@ -146,8 +146,8 @@ Each wave adds about a hundred things. It takes several sessions and is planned 
 
 | Decision | Needed by | Suggestion |
 |---|---|---|
-| Cloud environment | 1.1 | `twisting-nether-dev`, with network access set to full |
-| Passphrase for the sealed lists | 1.2 | A new one that protects nothing else. Save it as an environment variable of that cloud environment, and keep a copy, because nobody can open the lists without it. |
+| Cloud environment | 1.1 | Decided on 2026-12-28: the shared `open-source-dev`. Still open: its network access is limited, so allow the source sites or set it to full, which applies to every project that uses it. |
+| Passphrase for the sealed lists | 1.2 | A new one that protects nothing else. Save it as an environment variable of that cloud environment, where sessions of the other projects that share it can read it too, and keep a copy, because nobody can open the lists without it. |
 | Service and key for asking AIs | 1.3 | OpenRouter. One key reaches the AIs of many companies, at [their list prices plus a 5.5% fee](https://openrouter.ai/pricing) when you buy credit. The trial count should cost US$4 to 11, and the rest of Phase 1 US$5 to 15. Save the key in the cloud environment under *Network secrets*, which adds it to requests without showing it to the session. Never paste it into a chat. |
 | The title | 2.10 | "Hallucinesia". Nothing turned up under that name in a web search, on GitHub or in two package registries, but app stores and trademarks haven't been checked. |
 | The repository's name | 2.10 | Rename it to match the title, because "Twisting Nether" is Blizzard's. GitHub [redirects links to a renamed repository, but not to its site](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository). |
@@ -188,3 +188,4 @@ Until step 1.3 nothing costs money. After it, the running costs are the count an
 | 2026-12-23 | "Real" means that it does what the AI said | An empty placeholder under an invented name would otherwise count as real |
 | 2026-12-23 | Hold back one in ten things | It can't be added later, and it may show whether the map changes what AIs believe |
 | 2026-12-23 | A static website in TypeScript, with every page readable as plain text | Cheap to run, easy to keep online, and open to everybody |
+| 2026-12-28 | Use the shared cloud environment `open-source-dev` instead of a separate `twisting-nether-dev` | The account reached its limit of cloud environments, so projects now share them |
